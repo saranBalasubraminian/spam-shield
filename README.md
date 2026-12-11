@@ -2,6 +2,8 @@
 
 A spam detector for text messages that shows **exactly which words** made a message look like spam. Paste a message and every word lights up pink (pushes toward spam) or blue (pushes toward safe), with a threat meter and a ranked list of the strongest words. It runs entirely in your browser, and there is also a small HTTP API.
 
+**[▶ Play it live](https://saranbalasubraminian.github.io/spam-shield/)**
+
 ![Spam Shield screenshot](docs/screenshot.png)
 
 ## Results
