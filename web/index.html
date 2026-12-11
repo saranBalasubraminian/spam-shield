@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spam Shield</title>
+<meta name="description" content="A Naive Bayes spam detector that shows exactly which words made a message look like spam. Runs in your browser.">
+<meta name="theme-color" content="#07080f">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="cabinet">
+  <header class="marquee">
+    <h1><img src="icon.svg" alt="" class="logo">SPAM<b>SHIELD</b></h1>
+    <p class="tag">Paste a text message. The shield scans every word and shows you why it blocked it.</p>
+    <button id="sound-btn" class="px-btn icon" aria-pressed="true" aria-label="Sound on">♪</button>
+  </header>
+
+  <main class="grid">
+    <section class="panel input-panel">
+      <h2>INCOMING MESSAGE</h2>
+      <textarea id="msg" rows="5" maxlength="5000" placeholder="Paste or type a message..." aria-label="Message to scan"></textarea>
+      <div class="row">
+        <button id="scan" class="px-btn primary">▶ SCAN</button>
+        <button id="clear" class="px-btn">CLEAR</button>
+        <span class="count" id="count">0 / 5000</span>
+      </div>
+      <div class="examples">
+        <span class="ex-label">TRY:</span>
+        <div id="examples" class="ex-list"></div>
+      </div>
+    </section>
+
+    <section class="panel verdict-panel" id="verdict-panel" aria-live="polite">
+      <h2>VERDICT</h2>
+      <div class="verdict idle" id="verdict">
+        <div class="v-title" id="v-title">READY</div>
+        <div class="v-sub" id="v-sub">Waiting for a message</div>
+      </div>
+      <div class="meter-label"><span>THREAT LEVEL</span><span id="pct">--</span></div>
+      <div class="meter" id="meter" role="meter" aria-label="Spam probability" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+    </section>
+
+    <section class="panel wide">
+      <h2>WHY? <small>words highlighted by how hard they pushed</small></h2>
+      <div class="legend"><span class="key spam">pushes to SPAM</span><span class="key ham">pushes to SAFE</span><span class="key none">not in vocabulary</span></div>
+      <p class="highlight" id="highlight"><span class="placeholder">Scan a message to see its words light up.</span></p>
+      <ol class="words" id="words"></ol>
+    </section>
+
+    <section class="panel wide stats">
+      <h2>MODEL STATS <small>held-out test messages the model never saw</small></h2>
+      <div id="stats" class="stats-body">Loading...</div>
+    </section>
+  </main>
+
+  <footer id="status">Runs entirely in your browser: your message is never sent anywhere.</footer>
+</div>
+<script src="nb.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

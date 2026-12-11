@@ -1,0 +1,7 @@
+# Needed to retrain the model, run the API and the tests. The web app itself has no dependencies.
+scikit-learn==1.7.2
+numpy==2.2.6
+fastapi==0.162.5
+uvicorn==0.54.0
+httpx==0.29.0
+pytest==8.4.2
